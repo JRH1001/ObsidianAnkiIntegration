@@ -1,0 +1,9 @@
+{
+  "id": "note-to-anki",
+  "name": "Note to Anki",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Turn a heading-structured note into Anki cards, with an image occlusion editor and one-way sync via AnkiConnect.",
+  "author": "Note to Anki contributors",
+  "isDesktopOnly": false
+}

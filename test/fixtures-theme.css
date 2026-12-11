@@ -1,0 +1,241 @@
+/* =============================================================
+   Rainy Cabin — an Obsidian theme
+
+   Night in a forest house. A lamp is on, someone is playing
+   piano in the next room, and rain keeps going on the window.
+
+   Palette
+     room    deep teal-black, the lit room you write in
+     night   darker still, the forest outside (sidebars)
+     ivory   piano-key white, for text
+     lamp    amber lamplight, the one warm accent
+     moss    tags, quotes, success
+     rain    cool window-blue, links to the outside world
+   ============================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap");
+
+/* @settings
+name: Rainy Cabin
+id: rainy-cabin
+settings:
+  -
+    id: rainy-cabin-rain-heading
+    title: Rain
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: rainy-off
+    title: Turn the falling rain off
+    description: Hides the animated rain, snow and stars.
+    type: class-toggle
+  -
+    id: rain-intensity
+    title: Rain and snow intensity
+    description: How visible the falling rain or snow is.
+    type: variable-number-slider
+    default: 0.7
+    min: 0.1
+    max: 1
+    step: 0.05
+  -
+    id: rain-speed
+    title: Rain speed
+    description: Seconds a drop takes to cross the screen. Lower means a heavier storm.
+    type: variable-number-slider
+    default: 8
+    min: 3
+    max: 16
+    step: 0.5
+  -
+    id: rainy-cabin-lamp-heading
+    title: Lamplight
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: lamp-glow
+    title: Lamp glow
+    description: Strength of the warm glow in the corner of the editor.
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 2
+    step: 0.1
+  -
+    id: rainy-cabin-forest-heading
+    title: Forest window
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: forest-dim
+    title: Picture dimming
+    description: How much the room covers the forest photo in dark mode. Lower shows more of the picture, 1 hides it.
+    type: variable-number-slider
+    default: 0.8
+    min: 0.4
+    max: 1
+    step: 0.02
+  -
+    id: rainy-cabin-weather-heading
+    title: Real weather
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: rainy-cabin-weather-info
+    title: Follow the weather outside
+    description: "Install the companion plugin Rainy Cabin Weather and the window shows the real weather at your location: rain, snow, fog, storms, clear nights. Without the plugin the theme stays in its rainy-night mood."
+    type: info-text
+  -
+    id: rainy-cabin-lofi-heading
+    title: Lo-fi film
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: grain-strength
+    title: Film grain
+    description: Flickering tape grain over everything. 0 turns it off.
+    type: variable-number-slider
+    default: 0.5
+    min: 0
+    max: 1
+    step: 0.05
+  -
+    id: vignette-strength
+    title: Vignette and colour wash
+    description: Darkened corners with a faint lavender and amber tint. 0 turns it off.
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 2
+    step: 0.1
+  -
+    id: bloom
+    title: Text bloom
+    description: Soft lamp glow around headings and links (dark mode).
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 2
+    step: 0.1
+  -
+    id: rainy-scanlines
+    title: Scanlines
+    description: Faint old-monitor lines.
+    type: class-toggle
+  -
+    id: rainy-no-ticker
+    title: Hide the now-playing label
+    type: class-toggle
+  -
+    id: rc-now-playing
+    title: Now-playing label
+    description: Shown in the status bar, like a stream title.
+    type: variable-text
+    default: "♪ now playing: lo-fi piano, 72 bpm"
+    quotes: true
+*/
+
+
+/* -------------------------------------------------------------
+   1. Palette tokens
+   ------------------------------------------------------------- */
+
+.theme-dark {
+  --rc-night: #0a1315;
+  --rc-room: #0f1b1e;
+  --rc-room-rgb: 15, 27, 30;
+  --rc-snow-rgb: 235, 242, 250;
+  --rc-star-rgb: 240, 232, 210;
+  --rc-night-rgb: 10, 19, 21;
+  --rc-side-alpha: 0.5;
+  --rc-pine: #15262a;
+  --rc-bough: #213538;
+  --rc-field: #0b1618;
+
+  --rc-ink: #e8dfca;
+  --rc-mist: #94a8a4;
+  --rc-fog: #61777a;
+
+  --rc-lamp: #e0a458;
+  --rc-moss: #94b585;
+  --rc-rain: #82aabd;
+  --rc-ember: #cf7a5e;
+  --rc-dusk: #a493bf;
+  --rc-yellow: #d8c070;
+  --rc-cyan: #7fb3ad;
+  --rc-pink: #b98a9c;
+
+  --rc-lamp-rgb: 224, 164, 88;
+  --rc-moss-rgb: 148, 181, 133;
+  --rc-rain-rgb: 130, 170, 189;
+  --rc-ember-rgb: 207, 122, 94;
+  --rc-dusk-rgb: 164, 147, 191;
+  --rc-yellow-rgb: 216, 192, 112;
+  --rc-cyan-rgb: 127, 179, 173;
+  --rc-pink-rgb: 185, 138, 156;
+  --rc-veil-rgb: 148, 168, 164;
+
+  --rc-keys-white: #e8dfca;
+  --rc-keys-black: #050b0d;
+  --rc-vignette-rgb: 3, 7, 9;
+  --rc-vignette-alpha: 0.5;
+
+  --accent-h: 34;
+  --accent-s: 69%;
+  --accent-l: 62%;
+  --text-on-accent: #1c1409;
+}
+
+/* Light mode: the grey morning after the rain */
+.theme-light {
+  --rc-night: #dfe4dc;
+  --rc-room: #eef0e8;
+  --rc-room-rgb: 238, 240, 232;
+  --rc-snow-rgb: 115, 135, 155;
+  --rc-star-rgb: 90, 100, 120;
+  --rc-night-rgb: 223, 228, 220;
+  --rc-side-alpha: 0.85;
+  --rc-pine: #e2e7de;
+  --rc-bough: #c9d2c8;
+  --rc-field: #f7f8f3;
+
+  --rc-ink: #1f3135;
+  --rc-mist: #51676a;
+  --rc-fog: #6f8386;
+
+  --rc-lamp: #9a5d14;
+  --rc-moss: #4d7240;
+  --rc-rain: #3b6a80;
+  --rc-ember: #a9482c;
+  --rc-dusk: #6d5a8c;
+  --rc-yellow: #8a7414;
+  --rc-cyan: #2f7570;
+  --rc-pink: #96506a;
+
+  --rc-lamp-rgb: 154, 93, 20;
+  --rc-moss-rgb: 77, 114, 64;
+  --rc-rain-rgb: 59, 106, 128;
+  --rc-ember-rgb: 169, 72, 44;
+  --rc-dusk-rgb: 109, 90, 140;
+  --rc-yellow-rgb: 138, 116, 20;
+  --rc-cyan-rgb: 47, 117, 112;
+  --rc-pink-rgb: 150, 80, 106;
+  --rc-veil-rgb: 31, 49, 53;
+
+  --rc-keys-white: #fcfdf8;
+  --rc-keys-black: #1f3135;
+  --rc-vignette-rgb: 60, 72, 66;
+  --rc-vignette-alpha: 0.16;
+
+  --accent-h: 33;
+  --accent-s: 77%;
+  --accent-l: 34%;
+  --text-on-accent: #fbf5e8;
+}
+
+
