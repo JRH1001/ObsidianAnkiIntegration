@@ -11,8 +11,48 @@ Your handout stays a handout: the plugin maps its structure 1:1 to cards and nev
 >
 > **Language:** the interface is English. Notes can be written in any language (the test suite includes German notes with umlauts as Unicode fixtures); Anki's UI language does not matter either, see [Image occlusion](#image-occlusion).
 
+## Features
+
+**From handout to cards**
+- **One card per heading**, 1:1 from your note's structure. The path of parent headings is shown as a breadcrumb on the front, so every card keeps its context. [Details](#writing-notes)
+- **Overview cards for parent topics:** a heading without text of its own becomes a card whose back lists its sub-headings (switchable).
+- **Bold words become hints** in parentheses on the front and stay bold on the back.
+- **Copes with real-world notes:** headings inside list items, frontmatter, `#tags`, `%%` and `<!-- -->` comments, block IDs, wikilinks, multi-line `$$` math and PDF++ embeds (skipped and reported) do not break anything.
+- **LaTeX** (`$…$`, `$$…$$`) is rendered by Anki's MathJax, **images** are embedded with content-hashed file names (no collisions, no duplicates).
+- **Skip what you don't want:** `<!--anki:skip-->` on a heading, plus a ready-made [note template](docs/note-template.md) with all rules.
+
+**Tables that actually work as flashcards**
+- Each table **row becomes a cloze note, with exactly one cell hidden per card**, instead of one unlearnable table dump. Column headers and the key column stay visible. [Why and how](#tables--cloze-cards)
+- Per-table directives (`whole`, `off`, `reverse`, `key=N`), optional reverse questions, automatic handling of empty cells, dashes, LaTeX and Anki's cloze syntax, and warnings for overlong cells.
+
+**Image occlusion without leaving Obsidian**
+- A built-in editor: draw, move and resize rectangles, group masks into one card, undo, *hide all / hide one* modes, keyboard shortcuts. [Details](#image-occlusion)
+- Creates **native Anki Image Occlusion notes**, editable later in Anki's own editor. Also works on a **localised Anki** (stock note type and field names are translated by Anki).
+- Remembers converted and skipped images, so you are not asked twice; masks survive renaming a heading.
+
+**Review before anything is sent**
+- A **review list** shows every card with its status (*new*, *changed*, *unchanged*, *renamed*, *deleted in Anki*), a **live preview** in the real card design (including MathJax), warnings, per-card selection and raw-HTML editing.
+- Connection to Anki is checked **first**, so you never draw masks for an unreachable Anki.
+
+**A deck picker made for big deck trees**
+- Instant search with highlighted matches, a collapsible tree that opens at your last deck, recent-deck chips, a target breadcrumb, **inline creation of decks and sub-decks**, full keyboard control. [Details](#review-list-and-deck-picker)
+
+**Safe, repeatable one-way sync**
+- Stable card IDs live in the plugin data and in an Anki field; **your notes are never modified**. [Details](#sync-model)
+- Re-exporting **updates instead of duplicating**; unchanged cards are skipped. Renamed or moved headings (and renamed table keys) are recognised, ambiguous cases are never guessed.
+- Cards removed from the note stay in Anki unless you opt in to delete them; cards you deleted in Anki are recreated; a single failing note never aborts the batch.
+- **Overview in Obsidian:** status-bar counter and an overview of exported cards (new / learning / review / suspended, reviews, lapses) with *open in Anki*.
+
+**Two card designs, switchable any time**
+- **Indigo** and **Rainy Cabin** (serif typography, piano-key divider, and **bold text drawn like a marker-pen highlight**), both with light and night mode. Switching restyles cards you have already exported. [Details](#card-designs)
+
+**Private and dependable**
+- Talks only to your AnkiConnect address, with no CORS setup, no telemetry and no accounts. [Details](#network-use-and-privacy)
+- Backed by 97 automated tests, including a strict in-memory AnkiConnect that the sync logic runs against. [Details](#development)
+
 ## Contents
 
+- [Features](#features)
 - [How it works](#how-it-works)
 - [Requirements](#requirements) · [Installation](#installation)
 - [Writing notes](#writing-notes)
