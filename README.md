@@ -168,7 +168,7 @@ Each table row becomes one cloze note (note type **Obsidian Table**). Every lear
 
 ## Image occlusion
 
-![[Editor]](ImageOcclusioneditor.png)
+![[Editor]](ImageOcclusineditor.png)
 
 The editor is modelled on Anki's own and creates **native Image Occlusion notes** (`{{c1::image-occlusion:rect:…}}`), so they remain editable in Anki's editor.
 
