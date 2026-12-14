@@ -49,20 +49,20 @@ export class AnkiClient {
 		} catch (e) {
 			throw new AnkiError(
 				"unreachable",
-				`Anki ist nicht erreichbar (${url}). Läuft Anki mit dem AnkiConnect-Add-on (Code 2055492159)?`
+				`Anki is not reachable (${url}). Is Anki running with the AnkiConnect add-on (code 2055492159)?`
 			);
 		}
 		if (res.status === 403) {
 			throw new AnkiError(
 				"forbidden",
-				"AnkiConnect lehnt die Anfrage ab (403). Prüfe den API-Schlüssel bzw. webCorsOriginList in der AnkiConnect-Konfiguration."
+				"AnkiConnect rejected the request (403). Check the API key or webCorsOriginList in the AnkiConnect configuration."
 			);
 		}
 		let data: { result: T; error: string | null };
 		try {
 			data = JSON.parse(res.text);
 		} catch {
-			throw new AnkiError("api", `Unerwartete Antwort von AnkiConnect (HTTP ${res.status}).`);
+			throw new AnkiError("api", `Unexpected response from AnkiConnect (HTTP ${res.status}).`);
 		}
 		if (data.error) throw new AnkiError("api", data.error);
 		return data.result;

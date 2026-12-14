@@ -25,11 +25,11 @@ export class OverviewModal extends Modal {
 	async onOpen() {
 		this.modalEl.addClass("n2a-modal", "n2a-overview-modal");
 		const el = this.contentEl;
-		el.createEl("h2", { text: `Anki-Übersicht · ${this.inp.title}` });
-		const status = el.createDiv({ cls: "n2a-muted", text: "Lade Daten aus Anki…" });
+		el.createEl("h2", { text: `Anki overview · ${this.inp.title}` });
+		const status = el.createDiv({ cls: "n2a-muted", text: "Loading data from Anki…" });
 		const recs = this.inp.records;
 		if (!recs.length) {
-			status.setText("Aus dieser Notiz wurden noch keine Karten nach Anki exportiert.");
+			status.setText("No cards from this note have been exported to Anki yet.");
 			return;
 		}
 		try {
@@ -49,27 +49,27 @@ export class OverviewModal extends Modal {
 				return { r, exists, cs };
 			});
 			status.setText(
-				`${recs.length} Notizen · ${cards.length} Karten in Anki — ${tot.new} neu, ${tot.learning} lernend, ${tot.review} fällig/gelernt, ${tot.suspended} pausiert` +
-					(missing ? ` · ${missing} in Anki nicht mehr vorhanden` : "")
+				`${recs.length} notes · ${cards.length} cards in Anki — ${tot.new} new, ${tot.learning} learning, ${tot.review} review, ${tot.suspended} suspended` +
+					(missing ? ` · ${missing} no longer in Anki` : "")
 			);
-			el.createDiv({ cls: "n2a-muted", text: `Gesamter Vault: ${this.inp.vaultNoteCount} Notizen mit ${this.inp.vaultCardCount} exportierten Karten.` });
+			el.createDiv({ cls: "n2a-muted", text: `Whole vault: ${this.inp.vaultNoteCount} notes with ${this.inp.vaultCardCount} exported cards.` });
 
 			const list = el.createDiv("n2a-list");
 			for (const { r, exists, cs } of rows) {
 				const row = list.createDiv({ cls: "n2a-row" + (exists ? "" : " is-recreate") });
 				const top = row.createDiv("n2a-row-top");
-				top.createSpan({ cls: "n2a-badge " + (r.kind === "io" ? "is-io" : r.kind === "table" ? "is-table" : "is-new"), text: r.kind === "io" ? "Bild" : r.kind === "table" ? "Tabelle" : "Text" });
+				top.createSpan({ cls: "n2a-badge " + (r.kind === "io" ? "is-io" : r.kind === "table" ? "is-table" : "is-new"), text: r.kind === "io" ? "Image" : r.kind === "table" ? "Table" : "Text" });
 				const t = top.createDiv("n2a-row-title");
 				t.createDiv({ cls: "n2a-row-name", text: r.title });
 				t.createDiv({
 					cls: "n2a-row-ctx",
 					text: exists
-						? `${r.deck} · ${cs.length} ${cs.length === 1 ? "Karte" : "Karten"}` +
-							(cs.length ? ` · ${cs.reduce((a, c) => a + c.reps, 0)} Wiederholungen, ${cs.reduce((a, c) => a + c.lapses, 0)} Fehler` : "")
-						: "In Anki gelöscht – wird beim nächsten Export neu angelegt",
+						? `${r.deck} · ${cs.length} ${cs.length === 1 ? "card" : "cards"}` +
+							(cs.length ? ` · ${cs.reduce((a, c) => a + c.reps, 0)} reviews, ${cs.reduce((a, c) => a + c.lapses, 0)} lapses` : "")
+						: "Deleted in Anki – will be recreated on the next export",
 				});
 				if (exists) {
-					top.createEl("button", { text: "In Anki öffnen" }).addEventListener("click", () => {
+					top.createEl("button", { text: "Open in Anki" }).addEventListener("click", () => {
 						this.inp.anki.guiBrowse(`nid:${r.ankiNoteId}`).catch((e: Error) => new Notice(e.message));
 					});
 				}

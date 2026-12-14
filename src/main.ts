@@ -109,13 +109,13 @@ export default class NoteToAnki extends Plugin {
 		if (!this.statusEl) return;
 		const f = this.app.workspace.getActiveFile();
 		const n = f ? this.notes[f.path]?.records.length ?? 0 : 0;
-		this.statusEl.setText(n ? `Anki: ${n} Karten` : "");
+		this.statusEl.setText(n ? `Anki: ${n} cards` : "");
 	}
 
 	private activeFile(): { file: TFile; md: Promise<string> } | null {
 		const view = this.app.workspace.getActiveViewOfType(MarkdownView);
 		if (!view?.file) {
-			new Notice("Öffne zuerst eine Markdown-Notiz.");
+			new Notice("Open a Markdown note first.");
 			return null;
 		}
 		return { file: view.file, md: Promise.resolve(view.editor.getValue()) };
@@ -146,11 +146,11 @@ export default class NoteToAnki extends Plugin {
 		const a = this.activeFile();
 		if (!a) return;
 		if (this.busy) {
-			new Notice("Ein Export läuft bereits.");
+			new Notice("An export is already running.");
 			return;
 		}
 		this.busy = true;
-		const progress = new Notice("Note to Anki: Notiz wird analysiert …", 0);
+		const progress = new Notice("Note to Anki: analysing note …", 0);
 		try {
 			await this.exportNote(a.file, await a.md, reeditImages, progress);
 		} catch (e) {
@@ -177,7 +177,7 @@ export default class NoteToAnki extends Plugin {
 			{ noteTitle, includeNoteTitle: s.includeNoteTitle, stripTrailingColon: s.stripTrailingColon, boldHints: s.boldHints, maxHints: s.maxHints, parentOverview: s.parentOverview }
 		);
 		if (!textCards.length && !tableCards.length) {
-			new Notice("Keine Karten gefunden: Die Notiz hat keine Überschriften mit Inhalt.");
+			new Notice("No cards found: the note has no headings with content and no tables.");
 			return;
 		}
 
@@ -230,7 +230,7 @@ export default class NoteToAnki extends Plugin {
 		if (!out) return;
 
 		// 6: write to Anki and remember IDs
-		const working = new Notice("Note to Anki: Übertrage Karten …", 0);
+		const working = new Notice("Note to Anki: sending cards …", 0);
 		try {
 			const res = await executeSync(anki, {
 				rows: out.rows,
@@ -244,7 +244,7 @@ export default class NoteToAnki extends Plugin {
 				media: new Map(mediaPaths),
 				loadMedia: async (p) => {
 					const f = this.app.vault.getFileByPath(p);
-					if (!f) throw new Error(`Datei nicht gefunden: ${p}`);
+					if (!f) throw new Error(`File not found: ${p}`);
 					return this.app.vault.readBinary(f);
 				},
 				onProgress: (d, t, label) => working.setMessage(`Note to Anki: ${d}/${t} · ${label}`),
@@ -254,11 +254,11 @@ export default class NoteToAnki extends Plugin {
 			s.recentDecks = pushRecent(s.recentDecks, out.deck);
 			state.ioSkipped = [...new Set([...state.ioSkipped.filter((k) => !io.unskipped.has(k)), ...io.newlySkipped])];
 			await this.persist();
-			const parts = [`${res.added} neu`, `${res.updated} aktualisiert`];
-			if (res.deleted) parts.push(`${res.deleted} gelöscht`);
-			new Notice(`${res.errors.length ? "⚠" : "✔"} Anki (${out.deck}): ${parts.join(", ")}${res.errors.length ? `, ${res.errors.length} Fehler` : ""}`, 8000);
+			const parts = [`${res.added} new`, `${res.updated} updated`];
+			if (res.deleted) parts.push(`${res.deleted} deleted`);
+			new Notice(`${res.errors.length ? "⚠" : "✔"} Anki (${out.deck}): ${parts.join(", ")}${res.errors.length ? `, ${res.errors.length} errors` : ""}`, 8000);
 			if (res.errors.length) {
-				console.error("[note-to-anki] Fehler beim Export:\n" + res.errors.join("\n"));
+				console.error("[note-to-anki] export errors:\n" + res.errors.join("\n"));
 				new Notice(res.errors.slice(0, 3).join("\n"), 12000);
 			}
 		} finally {
@@ -332,14 +332,14 @@ export default class NoteToAnki extends Plugin {
 	async updateDesign(quiet = false) {
 		try {
 			await updateModelDesigns(this.anki(), { text: this.settings.textModelName, table: this.settings.tableModelName }, this.settings.cardDesign);
-			new Notice(`Kartendesign „${this.settings.cardDesign}“ in Anki angewendet.`);
+			new Notice(`Card design “${this.settings.cardDesign}” applied in Anki.`);
 		} catch (e) {
 			if (!quiet) return this.fail(e);
 			const unreachable = e instanceof AnkiError && e.kind === "unreachable";
 			new Notice(
 				unreachable
-					? "Design gespeichert. Anki ist gerade nicht erreichbar – wende es später über „Aktualisieren“ in den Einstellungen an."
-					: "Design gespeichert. Der Notiztyp wird beim ersten Export mit diesem Design angelegt."
+					? "Design saved. Anki is not reachable right now – apply it later via “Update” in the settings."
+					: "Design saved. The note type will be created with this design on the first export."
 			);
 		}
 	}

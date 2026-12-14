@@ -48,10 +48,10 @@ export function clozePreview(html: string): string {
 }
 
 const LABEL: Record<Status, string> = {
-	new: "Neu",
-	changed: "Geändert",
-	unchanged: "Unverändert",
-	recreate: "In Anki gelöscht",
+	new: "New",
+	changed: "Changed",
+	unchanged: "Unchanged",
+	recreate: "Deleted in Anki",
 };
 
 class ReviewModal extends Modal {
@@ -97,7 +97,7 @@ class ReviewModal extends Modal {
 	private renderList() {
 		const el = this.contentEl;
 		const head = el.createDiv("n2a-head");
-		head.createEl("h2", { text: `Karten prüfen · ${this.input.noteTitle}` });
+		head.createEl("h2", { text: `Review cards · ${this.input.noteTitle}` });
 		const counts: Partial<Record<Status, number>> = {};
 		for (const r of this.rows) counts[r.plan.status] = (counts[r.plan.status] ?? 0) + 1;
 		head.createDiv({
@@ -110,29 +110,29 @@ class ReviewModal extends Modal {
 
 		if (this.input.issues.length || this.rows.some((r) => r.plan.card.warnings.length)) {
 			const det = el.createEl("details", { cls: "n2a-warnings" });
-			const all = [...this.input.issues, ...this.rows.flatMap((r) => r.plan.card.warnings.map((w) => `„${r.plan.card.title}“: ${w}`))];
-			det.createEl("summary", { text: `⚠ ${all.length} Hinweis${all.length === 1 ? "" : "e"}` });
+			const all = [...this.input.issues, ...this.rows.flatMap((r) => r.plan.card.warnings.map((w) => `“${r.plan.card.title}”: ${w}`))];
+			det.createEl("summary", { text: `⚠ ${all.length} warning${all.length === 1 ? "" : "s"}` });
 			const ul = det.createEl("ul");
 			for (const w of all) ul.createEl("li", { text: w });
 		}
 
 		const bar = el.createDiv("n2a-toolbar");
 		const mk = (label: string, fn: () => void) => bar.createEl("button", { text: label }).addEventListener("click", fn);
-		mk("Alle", () => this.setAll(() => true));
-		mk("Keine", () => this.setAll(() => false));
-		mk("Nur neue & geänderte", () => this.setAll((r) => r.plan.status !== "unchanged" && r.plan.card.defaultEnabled));
+		mk("All", () => this.setAll(() => true));
+		mk("None", () => this.setAll(() => false));
+		mk("Only new & changed", () => this.setAll((r) => r.plan.status !== "unchanged" && r.plan.card.defaultEnabled));
 
 		const list = el.createDiv("n2a-list");
 		for (const r of this.rows) this.renderRow(list, r);
-		if (!this.rows.length) list.createDiv({ cls: "n2a-muted", text: "Keine Karten in dieser Notiz." });
+		if (!this.rows.length) list.createDiv({ cls: "n2a-muted", text: "No cards in this note." });
 
 		const foot = el.createDiv("n2a-footer");
 		const sel = this.rows.filter((r) => r.enabled).length;
 		const io = this.rows.filter((r) => r.enabled && r.plan.card.kind === "io").length;
-		foot.createDiv({ cls: "n2a-muted", text: `${sel} ausgewählt${io ? ` (davon ${io} Bildverdeckung)` : ""}${this.input.orphans.length ? ` · ${this.input.orphans.length} nur noch in Anki` : ""}` });
+		foot.createDiv({ cls: "n2a-muted", text: `${sel} selected${io ? ` (incl. ${io} image occlusion)` : ""}${this.input.orphans.length ? ` · ${this.input.orphans.length} only in Anki now` : ""}` });
 		foot.createDiv("n2a-spacer");
-		foot.createEl("button", { text: "Abbrechen" }).addEventListener("click", () => this.close());
-		const next = foot.createEl("button", { cls: "mod-cta", text: "Weiter: Deck wählen" });
+		foot.createEl("button", { text: "Cancel" }).addEventListener("click", () => this.close());
+		const next = foot.createEl("button", { cls: "mod-cta", text: "Next: choose deck" });
 		next.disabled = sel === 0 && !this.input.orphans.length;
 		next.addEventListener("click", () => {
 			this.page = "deck";
@@ -158,14 +158,14 @@ class ReviewModal extends Modal {
 			this.renderFooterOnly();
 		});
 		top.createSpan({ cls: `n2a-badge is-${st}`, text: r.plan.renamedFrom ? "Umbenannt" : LABEL[st] });
-		if (c.kind === "text" && c.overview) top.createSpan({ cls: "n2a-badge", text: "Übersicht" });
-		if (c.kind === "io") top.createSpan({ cls: "n2a-badge is-io", text: `Bild · ${cardCount(c.rects)}` });
-		if (c.kind === "table") top.createSpan({ cls: "n2a-badge is-table", text: `Tabelle · ${c.clozeCount}` });
+		if (c.kind === "text" && c.overview) top.createSpan({ cls: "n2a-badge", text: "Overview" });
+		if (c.kind === "io") top.createSpan({ cls: "n2a-badge is-io", text: `Image · ${cardCount(c.rects)}` });
+		if (c.kind === "table") top.createSpan({ cls: "n2a-badge is-table", text: `Table · ${c.clozeCount}` });
 		const title = top.createDiv("n2a-row-title");
 		if (c.context.length) title.createDiv({ cls: "n2a-row-ctx", text: c.context.join(SEP) });
 		title.createDiv({ cls: "n2a-row-name", text: c.title || "(ohne Titel)" });
 		if (c.warnings.length) top.createSpan({ cls: "n2a-warn-dot", text: "⚠", attr: { "aria-label": c.warnings.join("\n") } });
-		const chev = top.createEl("button", { cls: "clickable-icon n2a-chev", text: r.open ? "▾" : "▸", attr: { "aria-label": "Vorschau" } });
+		const chev = top.createEl("button", { cls: "clickable-icon n2a-chev", text: r.open ? "▾" : "▸", attr: { "aria-label": "Preview" } });
 		chev.addEventListener("click", () => {
 			r.open = !r.open;
 			this.render();
@@ -181,7 +181,7 @@ class ReviewModal extends Modal {
 		const sel = this.rows.filter((r) => r.enabled).length;
 		const io = this.rows.filter((r) => r.enabled && r.plan.card.kind === "io").length;
 		const txt = this.contentEl.querySelector(".n2a-footer .n2a-muted");
-		if (txt) txt.setText(`${sel} ausgewählt${io ? ` (davon ${io} Bildverdeckung)` : ""}${this.input.orphans.length ? ` · ${this.input.orphans.length} nur noch in Anki` : ""}`);
+		if (txt) txt.setText(`${sel} selected${io ? ` (incl. ${io} image occlusion)` : ""}${this.input.orphans.length ? ` · ${this.input.orphans.length} only in Anki now` : ""}`);
 		const btn = this.contentEl.querySelector<HTMLButtonElement>(".n2a-footer .mod-cta");
 		if (btn) btn.disabled = sel === 0 && !this.input.orphans.length;
 	}
@@ -191,8 +191,8 @@ class ReviewModal extends Modal {
 		const box = row.createDiv("n2a-preview");
 		const front = box.createDiv("n2a-side");
 		const back = box.createDiv("n2a-side");
-		front.createDiv({ cls: "n2a-side-label", text: c.kind === "io" ? "Kopfzeile" : "Vorderseite" });
-		back.createDiv({ cls: "n2a-side-label", text: c.kind === "io" ? "Bild & Masken" : c.kind === "table" ? "Tabelle (alle Lücken aufgedeckt)" : "Rückseite" });
+		front.createDiv({ cls: "n2a-side-label", text: c.kind === "io" ? "Header" : "Front" });
+		back.createDiv({ cls: "n2a-side-label", text: c.kind === "io" ? "Image & masks" : c.kind === "table" ? "Table (all clozes revealed)" : "Back" });
 		const design = c.kind === "io" ? "" : " n2a-anki-preview";
 		const fBody = front.createDiv("n2a-card-body" + design);
 		const bBody = back.createDiv("n2a-card-body" + design);
@@ -222,7 +222,7 @@ class ReviewModal extends Modal {
 
 		const actions = box.createDiv("n2a-preview-actions");
 		if (c.kind === "io") {
-			actions.createEl("button", { text: "Masken bearbeiten" }).addEventListener("click", async () => {
+			actions.createEl("button", { text: "Edit masks" }).addEventListener("click", async () => {
 				const rebuilt = await this.input.editIo(c);
 				if (rebuilt) {
 					r.plan.card = rebuilt;
@@ -234,14 +234,14 @@ class ReviewModal extends Modal {
 			});
 			return;
 		}
-		const edit = actions.createEl("button", { text: r.editing ? "Bearbeiten schließen" : "Bearbeiten" });
+		const edit = actions.createEl("button", { text: r.editing ? "Close editor" : "Edit" });
 		edit.addEventListener("click", () => {
 			r.editing = !r.editing;
 			this.render();
 		});
 		if (!r.editing) return;
 		const ed = box.createDiv("n2a-edit");
-		ed.createDiv({ cls: "n2a-muted", text: "HTML-Felder. Gilt nur für diesen Export – dauerhafte Änderungen gehören in die Notiz." });
+		ed.createDiv({ cls: "n2a-muted", text: "HTML fields. Applies to this export only – permanent changes belong in the note." });
 		const mkArea = (label: string, value: string, set: (v: string) => void) => {
 			ed.createDiv({ cls: "n2a-side-label", text: label });
 			const ta = ed.createEl("textarea", { attr: { rows: "4", spellcheck: "false" } });
@@ -252,18 +252,18 @@ class ReviewModal extends Modal {
 			});
 		};
 		if (c.kind === "table") {
-			mkArea("Kopfzeile (HTML)", r.override.front ?? c.headerHtml, (v) => (r.override.front = v));
-			mkArea("Tabelle mit Lücken {{c1::…}} (HTML)", r.override.back ?? c.textHtml, (v) => (r.override.back = v));
+			mkArea("Header (HTML)", r.override.front ?? c.headerHtml, (v) => (r.override.front = v));
+			mkArea("Table with clozes {{c1::…}} (HTML)", r.override.back ?? c.textHtml, (v) => (r.override.back = v));
 		} else {
-			mkArea("Vorderseite (HTML)", r.override.front ?? c.frontHtml, (v) => (r.override.front = v));
-			mkArea("Rückseite (HTML)", r.override.back ?? c.backHtml, (v) => (r.override.back = v));
+			mkArea("Front (HTML)", r.override.front ?? c.frontHtml, (v) => (r.override.front = v));
+			mkArea("Back (HTML)", r.override.back ?? c.backHtml, (v) => (r.override.back = v));
 		}
 	}
 
 	// ------------------------------------------------------------ page 2
 	private renderDeck() {
 		const el = this.contentEl;
-		el.createEl("h2", { text: "Ziel-Deck wählen" });
+		el.createEl("h2", { text: "Choose target deck" });
 		const body = el.createDiv("n2a-deck");
 
 		const picker = new DeckPicker(body, {
@@ -278,15 +278,15 @@ class ReviewModal extends Modal {
 				if (this.deck) go.click();
 			},
 		});
-		body.createDiv({ cls: "n2a-muted", text: "Neue Karten landen in diesem Deck. Bereits vorhandene Karten bleiben in ihrem Deck und werden nur aktualisiert." });
+		body.createDiv({ cls: "n2a-muted", text: "New cards go into this deck. Existing cards stay in their deck and are only updated." });
 
 		const sendable = this.rows.filter((r) => r.enabled);
 		const n = (s: Status[]) => sendable.filter((r) => s.includes(r.plan.status)).length;
-		body.createEl("h4", { text: "Zusammenfassung" });
+		body.createEl("h4", { text: "Summary" });
 		body.createEl("ul").append(
 			...[
-				`${n(["new", "recreate"])} Karten werden neu angelegt`,
-				`${n(["changed"])} Karten werden aktualisiert`,
+				`${n(["new", "recreate"])} cards will be created`,
+				`${n(["changed"])} cards will be updated`,
 			].map((t) => createEl("li", { text: t }))
 		);
 
@@ -295,20 +295,20 @@ class ReviewModal extends Modal {
 			const cb = lab.createEl("input", { type: "checkbox" });
 			cb.checked = this.deleteOrphans;
 			cb.addEventListener("change", () => (this.deleteOrphans = cb.checked));
-			lab.createSpan({ text: ` ${this.input.orphans.length} Karten, die in der Notiz nicht mehr vorkommen, in Anki löschen` });
+			lab.createSpan({ text: ` ${this.input.orphans.length} cards that no longer exist in the note: delete them in Anki` });
 			const det = body.createEl("details");
-			det.createEl("summary", { text: "Welche?" });
+			det.createEl("summary", { text: "Which ones?" });
 			const ul = det.createEl("ul");
 			for (const o of this.input.orphans) ul.createEl("li", { text: o.title });
 		}
 
 		const foot = el.createDiv("n2a-footer");
 		foot.createDiv("n2a-spacer");
-		foot.createEl("button", { text: "Zurück" }).addEventListener("click", () => {
+		foot.createEl("button", { text: "Back" }).addEventListener("click", () => {
 			this.page = "list";
 			this.render();
 		});
-		const go = foot.createEl("button", { cls: "mod-cta", text: "Zu Anki hinzufügen" });
+		const go = foot.createEl("button", { cls: "mod-cta", text: "Add to Anki" });
 		const sync = () => (go.disabled = !this.chosenDeck());
 		sync();
 		picker.focus();

@@ -1,79 +1,78 @@
 ---
-tags: [zusammenfassung]
+tags: [summary]
 ---
-#Zusammenfassung #Fach
+#Summary #Subject
 
 %%
-NOTE TO ANKI · Vorlage
-(Dieser ganze Block sowie alle Obsidian- und HTML-Kommentare werden NICHT exportiert.)
+NOTE TO ANKI · Template
+(This whole block and all Obsidian and HTML comments are NOT exported.)
 
-GRUNDIDEE
-Schreibe Deine Notiz ganz normal als Handout. Das Plugin überführt sie 1:1 in Karten.
-Überschriften bleiben, wie sie sind: Begriffe, Themen oder Kapitel, keine Fragen nötig.
+BASIC IDEA
+Write your note as a normal handout. The plugin maps it 1:1 to cards.
+Headings stay as they are: terms, topics or chapters, no questions needed.
 
-REGELN IN KÜRZE
-1. Jede Überschrift wird eine Karte.
-   Vorderseite = Pfad (Notiz › Oberthema › …) + Überschrift.
-2. Überschrift MIT eigenen Stichpunkten: Rückseite = diese Stichpunkte.
-3. Überschrift OHNE eigene Stichpunkte (Oberthema): Rückseite = Liste ihrer direkten Unterthemen.
-   Das ist die Gliederung Deines Handouts als Abfrage ("Was gehört zu diesem Thema?").
-4. Ein Doppelpunkt am Ende der Überschrift ("Endlich:") wird automatisch entfernt.
-5. Fett markierte Schlüsselbegriffe erscheinen zusätzlich als Hinweis in Klammern auf der
-   Vorderseite. Sparsam fett setzen, nur echte Schlüsselbegriffe.
-6. Formeln als LaTeX: $inline$ oder $$Block$$. Bilder: ![[bild.png]]
-7. Ignoriert bzw. bereinigt werden: Frontmatter, #Tags, Kommentare, Block-IDs (^id),
-   Links ([[Notiz|Alias]] wird zu "Alias").
-8. Keine Karte gewünscht? <!--anki:skip--> an die Überschrift hängen.
-9. Überschriften dürfen auch in Listen stehen ("- ### Titel").
-10. Jedes Bild wird eingebettet UND im Bildverdeckungs-Editor angeboten
-    (Rechtecke ziehen, eine Karte pro Rechteck; "Überspringen" lässt es nur eingebettet).
+RULES IN SHORT
+1. Every heading becomes one card.
+   Front = path (Note › Parent topic › …) + heading.
+2. Heading WITH own bullets: back = those bullets.
+3. Heading WITHOUT own bullets (parent topic): back = list of its direct sub-topics.
+   This turns the outline of your handout into a recall prompt ("What belongs to this topic?").
+4. A trailing colon in a heading ("Finite:") is removed automatically.
+5. Bold key terms additionally appear as a hint in parentheses on the front.
+   Use bold sparingly, only for real key terms.
+6. Formulas as LaTeX: $inline$ or $$block$$. Images: ![[image.png]]
+7. Ignored or cleaned up: frontmatter, #tags, comments, block IDs (^id),
+   links ([[Note|Alias]] becomes "Alias").
+8. No card wanted? Append <!--anki:skip--> to the heading.
+9. Headings may also sit inside lists ("- ### Title").
+10. Every image is embedded AND offered in the image occlusion editor
+    (draw rectangles, one card per rectangle; "Skip" keeps it embedded only).
+11. Tables become cloze cards row by row: one note per row, column headers and the
+    first column stay visible, exactly one cell is hidden per card.
+    Control a table with one line directly above it:
+    <!--anki:table=whole-->  keep the table unsplit on the heading card
+    <!--anki:table=off-->    do not export the table
+    <!--anki:table=rows,reverse-->   also ask in reverse (row term wanted)
+    <!--anki:table=rows,key=2-->     key column is the 2nd instead of the 1st
+    Empty cells and dashes are not asked. Keep cells short.
 
-11. Tabellen werden zeilenweise zu Lückenkarten: pro Zeile eine Notiz, Spaltenköpfe und
-    erste Spalte bleiben sichtbar, pro Karte ist genau eine Zelle verdeckt.
-    Pro Tabelle steuerbar mit einer Zeile direkt darüber:
-    <!--anki:table=whole-->  Tabelle unzerlegt auf der Überschriftenkarte
-    <!--anki:table=off-->    Tabelle nicht exportieren
-    <!--anki:table=rows,reverse-->   zusätzlich rückwärts fragen (Zeilenbegriff gesucht)
-    <!--anki:table=rows,key=2-->     Schlüsselspalte ist die 2. statt der 1.
-    Leere Zellen und Striche werden nicht abgefragt. Zellen kurz halten.
-
-NICHT UNTERSTÜTZT (werden übersprungen und in der Prüfliste gemeldet):
-PDF++-Ausschnitte, eingebettete Notizen, Audio und Video.
+NOT SUPPORTED (skipped and reported in the review list):
+PDF++ excerpts, embedded notes, audio and video.
 %%
 
-- Optionaler Vorspann: Text vor der ersten Überschrift wird als Vorspann-Karte angeboten (standardmäßig abgewählt). Gut für Voraussetzungen wie „M ist eine beliebige Menge“.
+- Optional preamble: text before the first heading is offered as a preamble card (deselected by default). Good for prerequisites such as “M is an arbitrary set”.
 
-# Oberthema
-<!-- Kein eigener Text: Die Rückseite dieser Karte listet automatisch die Unterthemen. -->
+# Parent topic
+<!-- No text of its own: the back of this card automatically lists the sub-topics. -->
 
-## Thema A
-- Aussage, so wie sie im Handout steht
-- Definition: **Schlüsselbegriff** ist …
-- Formel inline: $a^2 + b^2 = c^2$
-- Formel als Block:
+## Topic A
+- Statement exactly as it appears in the handout
+- Definition: a **key term** is …
+- Inline formula: $a^2 + b^2 = c^2$
+- Block formula:
   $$
   \sum_{k=1}^{n} k = \frac{n(n+1)}{2}
   $$
-- Aufzählung mit Unterpunkten
-	- Unterpunkt A
-	- Unterpunkt B
+- List with sub-points
+	- Sub-point A
+	- Sub-point B
 		- Detail
 
-### Unterthema
-- Eigene Karte; der Pfad „Notiz › Oberthema › Thema A“ steht automatisch auf der Vorderseite
-- Beispiel: ein konkretes Beispiel
+### Subtopic
+- Own card; the path “Note › Parent topic › Topic A” appears automatically on the front
+- Example: a concrete example
 
-## Thema B mit Bild
-- Erklärender Text zum Bild
-- ![[diagramm.png]]
+## Topic B with image
+- Explanatory text for the image
+- ![[diagram.png]]
 
-## Thema C mit Tabelle
-- Text vor der Tabelle bleibt auf der Überschriftenkarte
+## Topic C with table
+- Text before the table stays on the heading card
 
-| Größe | Symbol | Einheit |
+| Quantity | Symbol | Unit |
 |---|---|---|
-| Spannung | $U$ | V |
-| Strom | $I$ | A |
+| Voltage | $U$ | V |
+| Current | $I$ | A |
 
-## Reiner Notizabschnitt <!--anki:skip-->
-- Dieser Abschnitt wird nicht zur Karte.
+## Notes-only section <!--anki:skip-->
+- This section does not become a card.

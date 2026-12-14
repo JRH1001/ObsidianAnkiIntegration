@@ -33,12 +33,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dein-github-name/note-to-anki.git"
+    "url": "git+https://github.com/YOUR-USER/note-to-anki.git"
   },
   "bugs": {
-    "url": "https://github.com/dein-github-name/note-to-anki/issues"
+    "url": "https://github.com/YOUR-USER/note-to-anki/issues"
   },
-  "homepage": "https://github.com/dein-github-name/note-to-anki#readme",
+  "homepage": "https://github.com/YOUR-USER/note-to-anki#readme",
   "engines": {
     "node": ">=18"
   }

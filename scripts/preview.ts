@@ -14,8 +14,8 @@ const opts = { includeNoteTitle: true, stripTrailingColon: true, boldHints: true
 const back = (b: string) => BACK_TEMPLATE.replace("{{FrontSide}}", "").replace("{{Back}}", b).replace(/\{\{#Source\}\}.*\{\{\/Source\}\}/, "");
 
 const cards: string[] = [];
-const tbl = buildTextCards(splitNote(readFileSync("test/samples/Tabellen.md", "utf8")), { media: () => null, tables: { mode: "rows", reverse: true } }, { ...opts, noteTitle: "Tabellen" }).tableCards;
-const pickTbl = [tbl.find((c) => c.title === "Spannung")!, tbl.find((c) => c.title === "Injektiv")!];
+const tbl = buildTextCards(splitNote(readFileSync("test/samples/Tables.md", "utf8")), { media: () => null, tables: { mode: "rows", reverse: true } }, { ...opts, noteTitle: "Tables" }).tableCards;
+const pickTbl = [tbl.find((c) => c.title === "Voltage")!, tbl.find((c) => c.title === "Injective")!];
 /** Simulates one Anki cloze card: active cloze hidden as [...] (question) or highlighted (answer). */
 const cloze = (html: string, active: number, answer: boolean) =>
 	html.replace(/\{\{c(\d+)::([\s\S]*?)\}\}/g, (_m, n, c) => (Number(n) === active ? `<span class="cloze">${answer ? c : "[...]"}</span>` : c));

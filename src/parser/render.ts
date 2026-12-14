@@ -253,17 +253,17 @@ function embeds(text: string, ctx: RenderContext, tk: Tokens, acc: Acc): string 
 		const target = normaliseTarget(rawTarget);
 		const ext = extOf(target);
 		if (ext === "pdf" || hasPdfFragment) {
-			acc.warnings.push(`PDF-Einbettung übersprungen (PDF++ wird nicht unterstützt): ${target}`);
+			acc.warnings.push(`PDF embed skipped (PDF++ is not supported): ${target}`);
 			return "";
 		}
 		if (IMAGE_EXTS.has(ext)) {
 			if (/^https?:/i.test(target)) {
-				acc.warnings.push(`Externes Bild nicht eingebettet: ${target}`);
+				acc.warnings.push(`External image not embedded: ${target}`);
 				return "";
 			}
 			const m = ctx.media(target);
 			if (!m) {
-				acc.warnings.push(`Bild nicht gefunden: ${target}`);
+				acc.warnings.push(`Image not found: ${target}`);
 				return "";
 			}
 			if (!acc.images.some((i) => i.fileName === m.fileName)) acc.images.push({ target, fileName: m.fileName });
@@ -274,10 +274,10 @@ function embeds(text: string, ctx: RenderContext, tk: Tokens, acc: Acc): string 
 			});
 		}
 		if (["mp3", "wav", "m4a", "ogg", "flac", "mp4", "webm", "mov", "mkv"].includes(ext)) {
-			acc.warnings.push(`Audio/Video nicht unterstützt: ${target}`);
+			acc.warnings.push(`Audio/video not supported: ${target}`);
 			return "";
 		}
-		acc.warnings.push(`Eingebettete Notiz/Datei nicht unterstützt: ${target}`);
+		acc.warnings.push(`Embedded note/file not supported: ${target}`);
 		return "";
 	};
 	return text

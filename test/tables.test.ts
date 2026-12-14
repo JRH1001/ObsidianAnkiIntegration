@@ -13,9 +13,9 @@ import { FakeAnki } from "./fake-anki";
 
 const rows = { mode: "rows" as const, reverse: false };
 const ctx = (tables = rows) => ({ media: () => null, tables });
-const opts = { noteTitle: "Tabellen", includeNoteTitle: true, stripTrailingColon: true, boldHints: true, maxHints: 6, parentOverview: true };
+const opts = { noteTitle: "Tables", includeNoteTitle: true, stripTrailingColon: true, boldHints: true, maxHints: 6, parentOverview: true };
 const build = (md: string, tables = rows) => buildTextCards(splitNote(md), ctx(tables), opts);
-const SAMPLE = readFileSync("test/samples/Tabellen.md", "utf8");
+const SAMPLE = readFileSync("test/samples/Tables.md", "utf8");
 
 describe("table directive", () => {
 	it("parses mode, reverse and key column (also %% form)", () => {
@@ -68,47 +68,47 @@ describe("rendering tables", () => {
 
 describe("table cards (one row = one cloze note, one hidden cell per card)", () => {
 	const { tableCards: tc, cards, issues } = build(SAMPLE);
-	const grund = tc.filter((c) => c.context.includes("Elektrische Grundgrößen"));
+	const grund = tc.filter((c) => c.context.includes("Electrical quantities"));
 
 	it("creates one note per row with one cloze per learnable column", () => {
-		expect(grund.map((c) => c.title)).toEqual(["Spannung", "Strom", "Widerstand", "Leitwert"]);
+		expect(grund.map((c) => c.title)).toEqual(["Voltage", "Current", "Resistance", "Conductance"]);
 		expect(grund.every((c) => c.clozeCount === 3)).toBe(true);
 		const u = grund[0].textHtml;
-		expect(u).toContain('<th class="key">Größe</th>');
-		expect(u).toContain('<td class="key">Spannung</td>'); // key stays visible
+		expect(u).toContain('<th class="key">Quantity</th>');
+		expect(u).toContain('<td class="key">Voltage</td>'); // key stays visible
 		expect(u).toContain("<td>{{c1::\\(U\\)}}</td>");
-		expect(u).toContain("<td>{{c2::V (Volt)}}</td>");
+		expect(u).toContain("<td>{{c2::V (volt)}}</td>");
 		expect(u).toContain("<td>{{c3::\\(U = R \\cdot I\\)}}</td>");
 		expect(u).toContain("<thead>"); // column headers always visible
 		expect(u.match(/<tr>/g)).toHaveLength(2); // header row + exactly this row
 	});
 	it("header shows the heading path like a normal card; review context ends at the section", () => {
-		expect(grund[0].headerHtml).toContain('<span class="crumb">Tabellen</span>');
-		expect(grund[0].headerHtml).toContain('<span class="crumb">Grundlagen</span>');
-		expect(grund[0].headerHtml).toContain('<div class="card-title">Elektrische Grundgrößen</div>');
-		expect(grund[0].context).toEqual(["Tabellen", "Grundlagen", "Elektrische Grundgrößen"]);
+		expect(grund[0].headerHtml).toContain('<span class="crumb">Tables</span>');
+		expect(grund[0].headerHtml).toContain('<span class="crumb">Basics</span>');
+		expect(grund[0].headerHtml).toContain('<div class="card-title">Electrical quantities</div>');
+		expect(grund[0].context).toEqual(["Tables", "Basics", "Electrical quantities"]);
 	});
 	it("a section that only holds a table gets no empty heading card", () => {
-		expect(cards.map((c) => c.title)).not.toContain("Elektrische Grundgrößen");
+		expect(cards.map((c) => c.title)).not.toContain("Electrical quantities");
 		expect(issues).toEqual([]);
 	});
 	it("a section with text AND a table keeps its text card without the table", () => {
-		const zw = cards.find((c) => c.title === "Zweipol-Arten")!;
-		expect(zw.backHtml).toContain("Energiefluss");
+		const zw = cards.find((c) => c.title === "Two-terminal types")!;
+		expect(zw.backHtml).toContain("energy flow");
 		expect(zw.backHtml).not.toContain("<table");
-		expect(zw.hints).toEqual(["Energiefluss"]);
-		expect(tc.filter((c) => c.context.includes("Zweipol-Arten")).map((c) => [c.title, c.clozeCount])).toEqual([["Aktiv", 1], ["Passiv", 1]]);
+		expect(zw.hints).toEqual(["energy flow"]);
+		expect(tc.filter((c) => c.context.includes("Two-terminal types")).map((c) => [c.title, c.clozeCount])).toEqual([["Active", 1], ["Passive", 1]]);
 	});
 	it("directive whole keeps the table on the heading card; off drops it", () => {
-		expect(cards.find((c) => c.title === "Grenzfälle")!.backHtml).toContain("<table>");
-		expect(tc.some((c) => c.context.includes("Grenzfälle"))).toBe(false);
-		expect(tc.some((c) => c.context.includes("Verworfen"))).toBe(false);
-		expect(cards.some((c) => c.title === "Verworfen")).toBe(false);
+		expect(cards.find((c) => c.title === "Limiting cases")!.backHtml).toContain("<table>");
+		expect(tc.some((c) => c.context.includes("Limiting cases"))).toBe(false);
+		expect(tc.some((c) => c.context.includes("Discarded"))).toBe(false);
+		expect(cards.some((c) => c.title === "Discarded")).toBe(false);
 	});
 	it("reverse + key=2: key column is the 2nd, key cell becomes the last cloze; dashes/empty are not learned", () => {
-		const sp = tc.filter((c) => c.context.includes("Spezielle Tabellen"));
-		expect(sp.map((c) => c.title)).toEqual(["Injektiv", "Surjektiv", "Bijektiv"]);
-		expect(sp[0].textHtml).toContain('<td class="key">{{c3::Injektiv}}</td>'); // 2 learnable (Nr., Definition) + reverse
+		const sp = tc.filter((c) => c.context.includes("Special tables"));
+		expect(sp.map((c) => c.title)).toEqual(["Injective", "Surjective", "Bijective"]);
+		expect(sp[0].textHtml).toContain('<td class="key">{{c3::Injective}}</td>'); // 2 learnable (Nr., Definition) + reverse
 		expect(sp[0].textHtml).toContain("<td>{{c1::1}}</td>");
 		expect(sp[0].clozeCount).toBe(3);
 		expect(sp[2].textHtml).toContain("<td>–</td>"); // shown, not a cloze
@@ -130,9 +130,9 @@ describe("table cards (one row = one cloze note, one hidden cell per card)", () 
 		expect(swapped[1].srcHash).toBe(build("# T\n| A | B |\n|---|---|\n| x | 1 |").tableCards[0].srcHash);
 	});
 	it("warns about very long cells (minimum information principle)", () => {
-		const long = "wort ".repeat(30);
+		const long = "word ".repeat(30);
 		const c = build(`# T\n| A | B |\n|---|---|\n| x | ${long} |`).tableCards[0];
-		expect(c.warnings[0]).toMatch(/lang/);
+		expect(c.warnings[0]).toMatch(/long/);
 	});
 });
 
@@ -153,7 +153,7 @@ describe("cloze safety", () => {
 });
 
 describe("sync of table rows", () => {
-	const note = "# T\n| Begriff | Wert |\n|---|---|\n| a | 1 |\n| b | 2 |";
+	const note = "# T\n| Term | Value |\n|---|---|\n| a | 1 |\n| b | 2 |";
 	const mk = (n: string) => build(n).tableCards;
 	it("renaming only the key cell is recognised as the same row (no duplicate note)", () => {
 		const first = mk(note);
@@ -196,7 +196,7 @@ describe("sync of table rows", () => {
 	it("design switch updates the table note type too; model creation tolerates existing types", async () => {
 		const fake = new FakeAnki();
 		const anki = fake.client();
-		await expect(updateModelDesigns(anki, { text: "Obsidian Card", table: "Obsidian Table" }, "cabin")).rejects.toThrow(/existieren/);
+		await expect(updateModelDesigns(anki, { text: "Obsidian Card", table: "Obsidian Table" }, "cabin")).rejects.toThrow(/do not exist/);
 		await ensureTableModel(anki, "Obsidian Table", "indigo");
 		await ensureTableModel(anki, "Obsidian Table", "indigo"); // idempotent
 		expect(await updateModelDesigns(anki, { text: "Obsidian Card", table: "Obsidian Table" }, "cabin")).toEqual(["Obsidian Table"]);

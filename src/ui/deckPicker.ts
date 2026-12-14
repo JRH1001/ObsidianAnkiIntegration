@@ -56,8 +56,8 @@ export class DeckPicker {
 		const root = parent.createDiv("n2a-dp");
 		const bar = root.createDiv("n2a-dp-search");
 		setIcon(bar.createSpan("n2a-dp-search-icon"), "search");
-		this.input = bar.createEl("input", { type: "text", attr: { placeholder: "Deck suchen – oder neuen Namen eingeben …", spellcheck: "false", "aria-label": "Deck suchen" } });
-		const clear = bar.createEl("button", { cls: "clickable-icon n2a-dp-clear is-hidden", attr: { "aria-label": "Suche leeren" } });
+		this.input = bar.createEl("input", { type: "text", attr: { placeholder: "Search decks – or type a new name …", spellcheck: "false", "aria-label": "Search decks" } });
+		const clear = bar.createEl("button", { cls: "clickable-icon n2a-dp-clear is-hidden", attr: { "aria-label": "Clear search" } });
 		setIcon(clear, "x");
 		clear.addEventListener("click", () => {
 			this.setQuery("");
@@ -78,18 +78,18 @@ export class DeckPicker {
 			setIcon(b, icon);
 			b.addEventListener("click", fn);
 		};
-		mk("chevrons-down", "Alle aufklappen", () => {
+		mk("chevrons-down", "Expand all", () => {
 			allBranchPaths(this.roots).forEach((p) => this.expanded.add(p));
 			this.setQuery("");
 		});
-		mk("chevrons-up", "Alle zuklappen", () => {
+		mk("chevrons-up", "Collapse all", () => {
 			this.expanded.clear();
 			if (this.selected) this.reveal(this.selected);
 			this.setQuery("");
 		});
 
 		this.listEl = root.createDiv({ cls: "n2a-dp-list", attr: { role: "listbox" } });
-		root.createDiv({ cls: "n2a-muted n2a-dp-hint", text: "Tippen zum Filtern · ↑↓ wählen · ←→ ein-/ausklappen · Enter bestätigt · „::“ legt Unterdecks an" });
+		root.createDiv({ cls: "n2a-muted n2a-dp-hint", text: "Type to filter · ↑↓ select · ←→ expand/collapse · Enter confirms · “::” creates sub-decks" });
 		this.targetEl = root.createDiv("n2a-dp-target");
 	}
 
@@ -134,7 +134,7 @@ export class DeckPicker {
 		this.recentEl.empty();
 		const rec = this.o.recent.map((r) => findExisting(this.names, r)).filter((r): r is string => !!r).slice(0, 5);
 		if (!rec.length || this.query.trim()) return;
-		this.recentEl.createSpan({ cls: "n2a-muted", text: "Zuletzt:" });
+		this.recentEl.createSpan({ cls: "n2a-muted", text: "Recent:" });
 		for (const path of rec) {
 			const chip = this.recentEl.createEl("button", { cls: "n2a-dp-chip" + (path === this.selected ? " is-selected" : ""), attr: { "aria-label": path, title: path } });
 			chip.setText(leafOf(path));
@@ -149,11 +149,11 @@ export class DeckPicker {
 		this.listEl.empty();
 		const searching = !!this.query.trim();
 		if (searching && !this.rows.length) {
-			this.listEl.createDiv({ cls: "n2a-muted n2a-dp-empty", text: "Kein Deck gefunden." });
+			this.listEl.createDiv({ cls: "n2a-muted n2a-dp-empty", text: "No deck found." });
 			return;
 		}
 		if (!this.rows.length) {
-			this.listEl.createDiv({ cls: "n2a-muted n2a-dp-empty", text: "In Anki gibt es noch kein Deck – tippe oben einen Namen ein, um eines anzulegen." });
+			this.listEl.createDiv({ cls: "n2a-muted n2a-dp-empty", text: "Anki has no decks yet – type a name above to create one." });
 			return;
 		}
 		for (const row of this.rows) {
@@ -161,7 +161,7 @@ export class DeckPicker {
 			else this.renderDeck(row);
 		}
 		if (searching && this.rows.filter((r) => r.t === "deck").length >= 100) {
-			this.listEl.createDiv({ cls: "n2a-muted n2a-dp-empty", text: "Nur die ersten 100 Treffer – Suche weiter eingrenzen." });
+			this.listEl.createDiv({ cls: "n2a-muted n2a-dp-empty", text: "Only the first 100 matches – refine the search." });
 		}
 	}
 
@@ -181,7 +181,7 @@ export class DeckPicker {
 				});
 			}
 			el.createSpan({ cls: "n2a-dp-name", text: node.name });
-			if (node.count) el.createSpan({ cls: "n2a-dp-count", text: String(node.count), attr: { "aria-label": `${node.count} Unterdecks` } });
+			if (node.count) el.createSpan({ cls: "n2a-dp-count", text: String(node.count), attr: { "aria-label": `${node.count} sub-decks` } });
 		} else if (row.hit) {
 			this.renderPath(el.createSpan("n2a-dp-name"), row.path, row.hit.ranges);
 		}
@@ -204,11 +204,11 @@ export class DeckPicker {
 		setIcon(el.createSpan("n2a-dp-toggle"), "plus");
 		const label = el.createSpan("n2a-dp-name");
 		if (opt.parent) {
-			label.createSpan({ text: "Neues Unterdeck " });
+			label.createSpan({ text: "New sub-deck " });
 			label.createEl("strong", { text: leafOf(opt.path) });
 			label.createSpan({ cls: "n2a-muted", text: ` in ${opt.parent}` });
 		} else {
-			label.createSpan({ text: "Neues Deck " });
+			label.createSpan({ text: "New deck " });
 			label.createEl("strong", { text: opt.path });
 		}
 		if (sel) setIcon(el.createSpan("n2a-dp-check"), "check");
@@ -245,9 +245,9 @@ export class DeckPicker {
 
 	private renderTarget() {
 		this.targetEl.empty();
-		this.targetEl.createSpan({ cls: "n2a-muted", text: "Ziel" });
+		this.targetEl.createSpan({ cls: "n2a-muted", text: "Target" });
 		if (!this.selected) {
-			this.targetEl.createSpan({ cls: "n2a-muted", text: "noch kein Deck gewählt" });
+			this.targetEl.createSpan({ cls: "n2a-muted", text: "no deck selected yet" });
 			return;
 		}
 		const crumbs = this.targetEl.createDiv("n2a-dp-crumbs");
@@ -255,7 +255,7 @@ export class DeckPicker {
 			crumbs.createSpan({ cls: "n2a-dp-crumb", text: p });
 			if (i < a.length - 1) crumbs.createSpan({ cls: "n2a-dp-sep", text: "›" });
 		});
-		if (!findExisting(this.names, this.selected)) this.targetEl.createSpan({ cls: "n2a-badge is-new", text: "wird angelegt" });
+		if (!findExisting(this.names, this.selected)) this.targetEl.createSpan({ cls: "n2a-badge is-new", text: "will be created" });
 	}
 
 	private toggle(path: string) {

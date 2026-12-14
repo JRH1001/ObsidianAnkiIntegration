@@ -83,7 +83,7 @@ export function buildTableCards(tables: ParsedTable[], p: TableCtx): TableCard[]
 					if (n === undefined) return `<td>${c}</td>`; // empty / dash: shown, not learned
 					const len = cellPlain(c).length;
 					if (len > LONG_CELL && !warnings.length) {
-						warnings.push(`Zelle in „${keyPlain || "Zeile " + (ri + 1)}“ ist lang (${len} Zeichen) – kürzer fassen oder auf mehrere Zeilen aufteilen`);
+						warnings.push(`Cell in “${keyPlain || "row " + (ri + 1)}” is long (${len} characters) – shorten it or split it across several rows`);
 					}
 					return `<td>{{c${n}::${clozeSafe(c)}}}</td>`;
 				})
@@ -98,7 +98,7 @@ export function buildTableCards(tables: ParsedTable[], p: TableCtx): TableCard[]
 			cards.push({
 				kind: "table",
 				key: n === 1 ? base : `${base}#${n}`,
-				title: keyPlain || `Zeile ${ri + 1}`,
+				title: keyPlain || `Row ${ri + 1}`,
 				context: p.isPre ? [] : [...p.context, p.titlePlain],
 				sourceHeading: p.sourceHeading,
 				warnings,

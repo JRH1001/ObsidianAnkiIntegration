@@ -6,11 +6,11 @@ import { FakeAnki } from "./fake-anki";
 
 describe("card design (from the reference exporter)", () => {
 	it("front = gradient header with breadcrumb chips, title and hint", () => {
-		expect(composeFront(["Zweipole", "Arten"], "Aktiv", ["a", "b"])).toBe(
+		expect(composeFront(["Circuits", "Types"], "Active", ["a", "b"])).toBe(
 			'<div class="card-header"><div class="breadcrumb">' +
-				'<span class="crumb">Zweipole</span><span class="sep">›</span>' +
-				'<span class="crumb">Arten</span><span class="sep">›</span></div>' +
-				'<div class="card-title">Aktiv</div><div class="card-hint">(a, b)</div></div>'
+				'<span class="crumb">Circuits</span><span class="sep">›</span>' +
+				'<span class="crumb">Types</span><span class="sep">›</span></div>' +
+				'<div class="card-title">Active</div><div class="card-hint">(a, b)</div></div>'
 		);
 		expect(composeFront([], "T", [])).toBe('<div class="card-header"><div class="card-title">T</div></div>'); // no empty breadcrumb
 		expect(composeFront(["A<b>"], "T", [])).toContain("A&lt;b&gt;");
@@ -51,6 +51,6 @@ describe("card design (from the reference exporter)", () => {
 		await updateTextModelDesign(anki, "Obsidian Card");
 		expect(m.css).toBe(buildAnkiCss());
 		expect(m.templates["Card 1"]).toEqual({ Front: FRONT_TEMPLATE, Back: BACK_TEMPLATE });
-		await expect(updateTextModelDesign(anki, "Nope")).rejects.toThrow(/existiert/);
+		await expect(updateTextModelDesign(anki, "Nope")).rejects.toThrow(/does not exist/);
 	});
 });

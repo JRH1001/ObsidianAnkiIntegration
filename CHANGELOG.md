@@ -2,7 +2,7 @@
 
 ## 1.0.0
 
-Initial release.
+Initial release. Interface, messages, template and documentation are in English.
 
 - Heading hierarchy → one card per heading; parent headings become overview cards listing their sub-headings. The heading path is shown as breadcrumb on the front.
 - Handles hand-written notes: headings inside list items, frontmatter, `#tags`, `%%` and `<!-- -->` comments, block IDs, wikilinks, multi-line `$$` math.

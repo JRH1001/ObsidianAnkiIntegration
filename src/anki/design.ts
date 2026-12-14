@@ -225,8 +225,8 @@ const CABIN_FONT = `@import url("https://fonts.googleapis.com/css2?family=Spectr
 export type DesignId = "indigo" | "cabin";
 
 export const DESIGNS: { id: DesignId; label: string; description: string }[] = [
-	{ id: "indigo", label: "Indigo", description: "Dunkler Gradient-Header mit Breadcrumb-Chips, ▸-Aufzählungen, Indigo-Akzente." },
-	{ id: "cabin", label: "Rainy Cabin", description: "Spectral-Serife, Lampen-Amber, Klaviertasten-Trenner, Textmarker-Hervorhebung für Fettes." },
+	{ id: "indigo", label: "Indigo", description: "Dark gradient header with breadcrumb chips, ▸ bullets, indigo accents." },
+	{ id: "cabin", label: "Rainy Cabin", description: "Spectral serif, lamp-amber accent, piano-key divider, marker-pen highlighting for bold text." },
 ];
 
 const DEFS: Record<DesignId, { font: string; light: Rule[]; night: Rule[] }> = {

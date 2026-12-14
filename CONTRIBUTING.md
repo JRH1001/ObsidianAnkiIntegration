@@ -29,7 +29,7 @@ Everything that decides *what* is exported is pure TypeScript without Obsidian i
 | `src/ui/` | Obsidian-dependent code: occlusion editor, review list, deck picker, overview |
 | `src/main.ts` | Wiring, persistence, commands |
 
-`test/fake-anki.ts` is an in-memory AnkiConnect that is strict about payload shapes; the sync tests run against it. UI components with logic (deck picker) are tested in jsdom with a minimal reimplementation of Obsidian's DOM helpers (`test/dom-polyfill.ts`).
+`test/fake-anki.ts` is an in-memory AnkiConnect that is strict about payload shapes; the sync tests run against it (its Image Occlusion note type is deliberately German-localised). `test/fixtures/*.md` are real hand-written German notes with messy formatting and double as Unicode tests. UI components with logic (deck picker) are tested in jsdom with a minimal reimplementation of Obsidian's DOM helpers (`test/dom-polyfill.ts`).
 
 ## Guidelines
 

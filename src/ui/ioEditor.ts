@@ -107,14 +107,14 @@ class IoEditorModal extends Modal {
 		const it = this.item;
 
 		const head = contentEl.createDiv("n2a-io-head");
-		head.createEl("h2", { text: `Bildverdeckung · Bild ${this.idx + 1} von ${this.items.length}` });
+		head.createEl("h2", { text: `Image occlusion · image ${this.idx + 1} of ${this.items.length}` });
 		head.createDiv({ cls: "n2a-io-path", text: [...it.context, it.title].join(" › ") });
 
 		const body = contentEl.createDiv("n2a-io-body");
 		const stage = body.createDiv("n2a-io-stage");
 		const wrap = stage.createDiv("n2a-io-canvas");
 		const img = wrap.createEl("img", { attr: { src: this.app.vault.getResourcePath(it.file), draggable: "false" } });
-		img.addEventListener("error", () => new Notice(`Bild konnte nicht geladen werden: ${it.file.path}`));
+		img.addEventListener("error", () => new Notice(`Image could not be loaded: ${it.file.path}`));
 		this.overlay = wrap.createDiv("n2a-io-overlay");
 		wrap.addEventListener("pointerdown", (e) => this.onDown(e, wrap));
 		wrap.addEventListener("pointermove", (e) => this.onMove(e));
@@ -122,10 +122,10 @@ class IoEditorModal extends Modal {
 		wrap.addEventListener("pointercancel", (e) => this.onUp(e, wrap));
 
 		const side = body.createDiv("n2a-io-side");
-		side.createEl("h4", { text: "Modus" });
+		side.createEl("h4", { text: "Mode" });
 		const modes: [boolean, string, string][] = [
-			[true, "Alle verdecken, eine raten", "Beim Lernen sind alle Masken sichtbar, nur die aktuelle wird abgefragt."],
-			[false, "Eine verdecken, eine raten", "Nur die abgefragte Maske ist verdeckt."],
+			[true, "Hide all, guess one", "While studying all masks are visible; only the current one is asked."],
+			[false, "Hide one, guess one", "Only the asked mask is hidden."],
 		];
 		for (const [val, label, hint] of modes) {
 			const row = side.createEl("label", { cls: "n2a-io-mode" });
@@ -136,24 +136,24 @@ class IoEditorModal extends Modal {
 			t.createDiv({ text: label });
 			t.createDiv({ cls: "n2a-muted", text: hint });
 		}
-		side.createEl("h4", { text: "Masken" });
+		side.createEl("h4", { text: "Masks" });
 		this.infoEl = side.createDiv("n2a-muted");
 		this.listEl = side.createDiv("n2a-io-list");
 		side.createDiv({
 			cls: "n2a-muted n2a-io-help",
-			text: "Rechteck aufziehen · Maske anklicken zum Verschieben/Skalieren · Entf löscht · Strg/Cmd+Z macht rückgängig · gleiche Nummer = eine gemeinsame Karte",
+			text: "Drag to draw a rectangle · click a mask to move/resize · Del deletes · Ctrl/Cmd+Z undoes · same number = one shared card",
 		});
 
 		const foot = contentEl.createDiv("n2a-footer");
-		foot.createEl("button", { text: "Abbrechen" }).addEventListener("click", () => this.close());
+		foot.createEl("button", { text: "Cancel" }).addEventListener("click", () => this.close());
 		foot.createDiv("n2a-spacer");
-		const back = foot.createEl("button", { text: "Zurück" });
+		const back = foot.createEl("button", { text: "Back" });
 		back.disabled = this.idx === 0;
 		back.addEventListener("click", () => {
 			this.idx--;
 			this.render();
 		});
-		foot.createEl("button", { text: "Überspringen" }).addEventListener("click", () => this.commit("skip"));
+		foot.createEl("button", { text: "Skip" }).addEventListener("click", () => this.commit("skip"));
 		this.addBtn = foot.createEl("button", { cls: "mod-cta" });
 		this.addBtn.addEventListener("click", () => this.commit("add"));
 		this.refresh();
@@ -163,9 +163,9 @@ class IoEditorModal extends Modal {
 		this.refreshOverlay();
 		this.refreshList();
 		const n = cardCount(this.w.rects);
-		this.infoEl.setText(this.w.rects.length ? `${this.w.rects.length} Masken → ${n} ${n === 1 ? "Karte" : "Karten"}` : "Noch keine Maske gezeichnet.");
+		this.infoEl.setText(this.w.rects.length ? `${this.w.rects.length} masks → ${n} ${n === 1 ? "card" : "cards"}` : "No mask drawn yet.");
 		const last = this.idx === this.items.length - 1;
-		this.addBtn.setText(last ? "Hinzufügen & fertig" : "Hinzufügen & weiter");
+		this.addBtn.setText(last ? "Add & finish" : "Add & next");
 		this.addBtn.disabled = this.w.rects.length === 0;
 	}
 
@@ -189,8 +189,8 @@ class IoEditorModal extends Modal {
 		this.listEl.empty();
 		this.w.rects.forEach((r, i) => {
 			const row = this.listEl.createDiv({ cls: "n2a-io-item" + (r.id === this.selected ? " is-selected" : "") });
-			row.createSpan({ text: `Maske ${i + 1}` });
-			row.createSpan({ cls: "n2a-muted", text: "Karte" });
+			row.createSpan({ text: `Mask ${i + 1}` });
+			row.createSpan({ cls: "n2a-muted", text: "Card" });
 			const num = row.createEl("input", { type: "number", attr: { min: "1", step: "1" } });
 			num.value = String(r.group);
 			num.addEventListener("change", () => {
@@ -199,7 +199,7 @@ class IoEditorModal extends Modal {
 				r.group = v;
 				this.refresh();
 			});
-			const del = row.createEl("button", { cls: "clickable-icon", attr: { "aria-label": "Maske löschen" }, text: "×" });
+			const del = row.createEl("button", { cls: "clickable-icon", attr: { "aria-label": "Delete mask" }, text: "×" });
 			del.addEventListener("click", () => {
 				this.snapshot();
 				this.w.rects = this.w.rects.filter((x) => x.id !== r.id);

@@ -13,6 +13,10 @@ export class FakeAnki {
 	failAdd: (fields: Record<string, string>) => string | null = () => null;
 	private next = 1000;
 
+	/**
+	 * `localisedIo`: Anki localises the names of stock note types AND their fields (here: German),
+	 * so the German names below are intentional; they test that the plugin finds the Image Occlusion type anyway.
+	 */
 	constructor(localisedIo = true) {
 		this.models.set("Einfach", { fields: ["Vorderseite", "Rückseite"], templates: { "Karte 1": { Front: "{{Vorderseite}}", Back: "{{FrontSide}}" } } });
 		this.models.set(localisedIo ? "Bildverdeckung" : "Image Occlusion", {

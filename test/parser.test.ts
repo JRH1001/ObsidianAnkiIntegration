@@ -56,7 +56,7 @@ describe("renderBlocks", () => {
 		const r = R("- ![[a b.png|300]]\n- ![[doc.pdf#page=3&rect=1,2,3,4|x]]\n- ![[Other note]]");
 		expect(r.html).toContain('<img src="n2a-abpng.png" width="300">');
 		expect(r.warnings.filter((w) => w.includes("PDF++"))).toHaveLength(1);
-		expect(r.warnings.some((w) => w.includes("Notiz"))).toBe(true);
+		expect(r.warnings.some((w) => w.includes("note"))).toBe(true);
 		expect(findEmbedTargets("![[a b.png|300]] ![x](p/q%20r.jpg)")).toEqual(["a b.png", "p/q r.jpg"]);
 	});
 	it("renders tables, quotes, code", () => {
@@ -121,19 +121,19 @@ describe("real notes (fixtures)", () => {
 
 describe("Oberthemen (headings without own content)", () => {
 	it("become overview cards listing their direct sub-headings", () => {
-		const { cards } = buildTextCards(splitNote("# Arten:\n## Aktiv:\n- a\n## Passiv:\n- b\n### Tief\n- c"), media, opts);
-		expect(cards.map((c) => c.title)).toEqual(["Arten", "Aktiv", "Passiv", "Tief"]);
+		const { cards } = buildTextCards(splitNote("# Types:\n## Active:\n- a\n## Passive:\n- b\n### Deep\n- c"), media, opts);
+		expect(cards.map((c) => c.title)).toEqual(["Types", "Active", "Passive", "Deep"]);
 		expect(cards[0].overview).toBe(true);
-		expect(cards[0].backHtml).toBe("<ul><li>Aktiv</li><li>Passiv</li></ul>");
+		expect(cards[0].backHtml).toBe("<ul><li>Active</li><li>Passive</li></ul>");
 		expect(cards[0].hints).toEqual([]);
 		expect(cards[1].overview).toBeFalsy();
 	});
 	it("can be switched off, and an own body always wins over the overview", () => {
 		const off = buildTextCards(splitNote("# A\n## B\n- x"), media, { ...opts, parentOverview: false }).cards;
 		expect(off.map((c) => c.title)).toEqual(["B"]);
-		const own = buildTextCards(splitNote("# A\n- eigener Text\n## B\n- x"), media, opts).cards;
+		const own = buildTextCards(splitNote("# A\n- own text\n## B\n- x"), media, opts).cards;
 		expect(own[0].overview).toBeFalsy();
-		expect(own[0].backHtml).toContain("eigener Text");
+		expect(own[0].backHtml).toContain("own text");
 	});
 	it("skipped sub-headings are not listed; a lone skipped child yields no card", () => {
 		const { cards } = buildTextCards(splitNote("# A\n## B <!--anki:skip-->\n- x\n## C\n- y"), media, opts);

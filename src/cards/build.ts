@@ -128,7 +128,7 @@ export function buildTextCards(sections: RawSection[], ctx: RenderContext, o: Bu
 				backHtml = `<ul>${kids.map((k) => `<li>${renderInline(k.titleRaw)}</li>`).join("")}</ul>`;
 				overview = true;
 			} else {
-				if (!r.tables.length) for (const w of r.warnings) issues.push(`„${titlePlain}“ ergibt keine Karte – ${w}`);
+				if (!r.tables.length) for (const w of r.warnings) issues.push(`“${titlePlain}” yields no card – ${w}`);
 				continue;
 			}
 		}

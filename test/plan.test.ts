@@ -20,9 +20,9 @@ describe("planSync", () => {
 		expect(p.orphans).toHaveLength(0);
 	});
 	it("detects a renamed heading by identical content and keeps the Anki note", () => {
-		const p = planSync([card("Neu", "BODY", "S2")], [rec("Alt", "BODY", 1, "S1")], all);
+		const p = planSync([card("New", "BODY", "S2")], [rec("Old", "BODY", 1, "S1")], all);
 		expect(p.rows[0].status).toBe("changed");
-		expect(p.rows[0].renamedFrom).toBe("Alt");
+		expect(p.rows[0].renamedFrom).toBe("Old");
 		expect(p.rows[0].record?.ankiNoteId).toBe(1);
 		expect(p.orphans).toHaveLength(0);
 	});

@@ -1,6 +1,6 @@
 # Note to Anki
 
-[![CI](https://github.com/dein-github-name/note-to-anki/actions/workflows/ci.yml/badge.svg)](https://github.com/dein-github-name/note-to-anki/actions/workflows/ci.yml)
+[![CI](https://github.com/YOUR-USER/note-to-anki/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-USER/note-to-anki/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Turn a **normally written, heading-structured Obsidian note** into Anki cards, without bending your note into flashcard syntax. Includes an **image occlusion editor**, **table-to-cloze conversion**, a **review list** with live preview, a searchable **deck picker**, two **card designs**, and **one-way sync with stable IDs** via [AnkiConnect](https://ankiweb.net/shared/info/2055492159).
@@ -9,7 +9,7 @@ Your handout stays a handout: the plugin maps its structure 1:1 to cards and nev
 
 > **Status:** 1.0.0. The parser, card building, sync and deck-picker logic are covered by automated tests (see [Development](#development)). The Obsidian UI itself and Anki's Image Occlusion notes created through AnkiConnect are not automatically tested and should be verified in your own setup.
 >
-> **Language:** the plugin's interface text is currently **German** (English UI strings are welcome as a contribution). Docs are in English.
+> **Language:** the interface is English. Notes can be written in any language (the test suite includes German notes with umlauts as Unicode fixtures); Anki's UI language does not matter either, see [Image occlusion](#image-occlusion).
 
 ## Contents
 
@@ -61,14 +61,14 @@ you get three cards:
 
 ## Installation
 
-**From a release:** download `main.js`, `manifest.json`, `styles.css` from the [latest release](https://github.com/dein-github-name/note-to-anki/releases/latest), put them in `<vault>/.obsidian/plugins/note-to-anki/`, reload Obsidian and enable *Note to Anki*.
+**From a release:** download `main.js`, `manifest.json`, `styles.css` from the [latest release](https://github.com/YOUR-USER/note-to-anki/releases/latest), put them in `<vault>/.obsidian/plugins/note-to-anki/`, reload Obsidian and enable *Note to Anki*.
 
-**With [BRAT](https://github.com/TfTHacker/obsidian42-brat):** add `dein-github-name/note-to-anki` as a beta plugin.
+**With [BRAT](https://github.com/TfTHacker/obsidian42-brat):** add `YOUR-USER/note-to-anki` as a beta plugin.
 
 **From source:**
 
 ```bash
-git clone https://github.com/dein-github-name/note-to-anki.git
+git clone https://github.com/YOUR-USER/note-to-anki.git
 cd note-to-anki
 npm install
 npm run build          # creates main.js
@@ -210,7 +210,8 @@ npm run dev          # watch mode
 npm run preview      # regenerate docs/card-preview.html
 ```
 
-- `test/fake-anki.ts` is an in-memory AnkiConnect that is strict about the payload shapes in the API docs; the sync tests run against it, including a localised Image Occlusion note type.
+- `test/fake-anki.ts` is an in-memory AnkiConnect that is strict about the payload shapes in the API docs; the sync tests run against it, including a *German-localised* Image Occlusion note type (stock note type and field names are translated by Anki).
+- `test/fixtures/*.md` are real, hand-written German study notes with messy formatting (headings inside list items, multi-line math, PDF++ embeds, stray tags). They double as Unicode tests.
 - The deck picker is tested in jsdom with a small reimplementation of Obsidian's DOM helpers.
 - CI runs typecheck, tests and build on Node 20/22. Releases: `npm version x.y.z && git push --follow-tags`; the release workflow attaches `main.js`, `manifest.json`, `styles.css`.
 

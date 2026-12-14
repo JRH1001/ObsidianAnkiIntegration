@@ -64,7 +64,7 @@ export async function updateModelDesigns(anki: AnkiClient, names: { text: string
 		await anki.updateModelStyling(names.table, buildAnkiCss(design));
 		done.push(names.table);
 	}
-	if (!done.length) throw new AnkiError("api", `Die Notiztypen „${names.text}“/„${names.table}“ existieren in Anki noch nicht – sie werden beim ersten Export angelegt.`);
+	if (!done.length) throw new AnkiError("api", `The note types “${names.text}” / “${names.table}” do not exist in Anki yet – they are created on the first export.`);
 	return done;
 }
 
@@ -109,14 +109,14 @@ export async function findIoModel(anki: AnkiClient, preferred: string): Promise<
 	}
 	throw new AnkiError(
 		"api",
-		"In Anki wurde kein „Image Occlusion“-Notiztyp gefunden. Dafür wird Anki ≥ 23.10 benötigt (Notiztypen → Hinzufügen → „Image Occlusion“)."
+		"No “Image Occlusion” note type was found in Anki. This requires Anki ≥ 23.10 (Tools → Manage Note Types → Add → “Image Occlusion”)."
 	);
 }
 
 /** Re-applies the current card design (CSS + templates) to an existing text note type. */
 export async function updateTextModelDesign(anki: AnkiClient, name: string, design: DesignId = "indigo"): Promise<void> {
 	const names = await anki.modelNames();
-	if (!names.includes(name)) throw new AnkiError("api", `Notiztyp „${name}“ existiert in Anki noch nicht – er wird beim ersten Export angelegt.`);
+	if (!names.includes(name)) throw new AnkiError("api", `Note type “${name}” does not exist in Anki yet – it is created on the first export.`);
 	const tpl = Object.keys(await anki.modelTemplates(name))[0] ?? "Card 1";
 	await anki.updateModelTemplates(name, { [tpl]: { Front: FRONT_TEMPLATE, Back: BACK_TEMPLATE } });
 	await anki.updateModelStyling(name, buildAnkiCss(design));

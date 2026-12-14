@@ -86,7 +86,7 @@ export async function executeSync(anki: AnkiClient, inp: ExecInput): Promise<Exe
 		try {
 			await anki.storeMediaFile(f, bytesToBase64(await inp.loadMedia(vp)));
 		} catch (e) {
-			res.errors.push(`Medien-Upload fehlgeschlagen (${f}): ${(e as Error).message}`);
+			res.errors.push(`Media upload failed (${f}): ${(e as Error).message}`);
 		}
 	}
 
@@ -175,7 +175,7 @@ export async function executeSync(anki: AnkiClient, inp: ExecInput): Promise<Exe
 				res.added++;
 				upsert(recordFor(part[i], uids[i], o.value), part[i].record);
 			} else {
-				res.errors.push(`„${part[i].card.title}“: ${o.ok ? "Anki hat keine Notiz-ID geliefert" : o.error}`);
+				res.errors.push(`“${part[i].card.title}”: ${o.ok ? "Anki returned no note ID" : o.error}`);
 			}
 		});
 	}
@@ -195,7 +195,7 @@ export async function executeSync(anki: AnkiClient, inp: ExecInput): Promise<Exe
 				res.updated++;
 				upsert(recordFor(part[i], part[i].record!.uid, part[i].record!.ankiNoteId), part[i].record);
 			} else {
-				res.errors.push(`„${part[i].card.title}“: ${o.error}`);
+				res.errors.push(`“${part[i].card.title}”: ${o.error}`);
 			}
 		});
 	}
@@ -207,9 +207,9 @@ export async function executeSync(anki: AnkiClient, inp: ExecInput): Promise<Exe
 			res.deleted = inp.orphansToDelete.length;
 			res.records = res.records.filter((r) => !inp.orphansToDelete.some((o) => o.uid === r.uid));
 		} catch (e) {
-			res.errors.push(`Löschen fehlgeschlagen: ${(e as Error).message}`);
+			res.errors.push(`Delete failed: ${(e as Error).message}`);
 		}
-		tick("Verwaiste Karten");
+		tick("Orphaned cards");
 	}
 	return res;
 }
