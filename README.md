@@ -100,7 +100,7 @@ you get three cards:
 
 ## Installation
 
-**From a release:** download `main.js`, `manifest.json`, `styles.css` from the [latest release](https://github.com/YOUR-USER/note-to-anki/releases/latest), put them in `<vault>/.obsidian/plugins/note-to-anki/`, reload Obsidian and enable *Note to Anki*.
+**From a release:** download `main.js`, `manifest.json`, `styles.css` from the [latest release](https://github.com/JRH1001/ObsidianAnkiIntegration/releases/tag/1.0.0), put them in `<vault>/.obsidian/plugins/note-to-anki/`, reload Obsidian and enable *Note to Anki*.
 
 **With [BRAT](https://github.com/TfTHacker/obsidian42-brat):** add `YOUR-USER/note-to-anki` as a beta plugin.
 
