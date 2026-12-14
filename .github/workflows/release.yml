@@ -1,20 +1,37 @@
 name: Release
 
-# Push a tag that equals the version in manifest.json (no "v" prefix), e.g.:
-#   npm version 1.0.1 && git push --follow-tags
+# Builds the plugin and attaches main.js, manifest.json and styles.css to the GitHub release of a version tag.
+#
+# Trigger it either way:
+#   1. In the GitHub web UI: Releases -> "Draft a new release" -> "Choose a tag" -> type e.g. 1.0.0 ->
+#      "Create new tag on publish" -> Publish. (The tag must equal "version" in manifest.json, no "v" prefix.)
+#   2. In a terminal: npm version 1.0.1 && git push --follow-tags
+#   3. Re-run manually (Actions -> Release -> Run workflow) with the tag, e.g. if the first run failed.
+#
+# If the release already exists (e.g. created in the web UI) the files are attached to it; otherwise it is created.
 on:
   push:
     tags:
       - "[0-9]+.[0-9]+.[0-9]+"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to build and attach the files to (e.g. 1.0.0)
+        required: true
 
 permissions:
   contents: write
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -23,8 +40,17 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: Tag must match manifest.json
-        run: test "$(node -p "require('./manifest.json').version")" = "${GITHUB_REF_NAME}"
-      - name: Create release with plugin files
+        run: |
+          test "$(node -p "require('./manifest.json').version")" = "$TAG" || {
+            echo "::error::Tag '$TAG' does not match manifest.json version. Use the exact version, without a 'v' prefix."
+            exit 1
+          }
+      - name: Attach files to the release (create it if it does not exist yet)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes main.js manifest.json styles.css
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" main.js manifest.json styles.css --clobber
+          else
+            gh release create "$TAG" --title "$TAG" --generate-notes main.js manifest.json styles.css
+          fi
