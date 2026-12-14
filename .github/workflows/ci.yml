@@ -23,3 +23,12 @@ jobs:
       - run: npm run build
       - name: Bundle is present
         run: test -s main.js
+      - name: Upload built plugin files (for manual releases)
+        if: matrix.node == 20
+        uses: actions/upload-artifact@v4
+        with:
+          name: note-to-anki-plugin
+          path: |
+            main.js
+            manifest.json
+            styles.css
