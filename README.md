@@ -1,6 +1,5 @@
 # Note to Anki
 
-[![CI](https://github.com/YOUR-USER/note-to-anki/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-USER/note-to-anki/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Turn a **normally written, heading-structured Obsidian note** into Anki cards, without bending your note into flashcard syntax. Includes an **image occlusion editor**, **table-to-cloze conversion**, a **review list** with live preview, a searchable **deck picker**, two **card designs**, and **one-way sync with stable IDs** via [AnkiConnect](https://ankiweb.net/shared/info/2055492159).
@@ -258,9 +257,6 @@ npm run preview      # regenerate docs/card-preview.html
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the architecture and guidelines, and [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits
-
-- Concept and workflow influenced by [JRH1001/ObsidianNotes2Anki](https://github.com/JRH1001/ObsidianNotes2Anki), from which the *Indigo* card layout is adapted.
-- *Rainy Cabin* design is inspired by the Obsidian theme of the same name (palette and typography).
 - Card-design research: Piotr Wozniak, [Twenty rules of formulating knowledge](https://www.supermemo.com/en?p=52267); the Anki forum discussion on generating cards from tables.
 - Built on [AnkiConnect](https://ankiweb.net/shared/info/2055492159) by Alex Yatskov.
 
