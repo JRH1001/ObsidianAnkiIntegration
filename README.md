@@ -168,6 +168,8 @@ Each table row becomes one cloze note (note type **Obsidian Table**). Every lear
 
 ## Image occlusion
 
+![[Editor]](ImageOcclusioneditor.png)
+
 The editor is modelled on Anki's own and creates **native Image Occlusion notes** (`{{c1::image-occlusion:rect:…}}`), so they remain editable in Anki's editor.
 
 - Draw rectangles; click to select, then move or resize; `Del` removes; `Ctrl/Cmd+Z` undoes; `Ctrl/Cmd+Enter` adds.
@@ -180,7 +182,7 @@ The editor is modelled on Anki's own and creates **native Image Occlusion notes*
 ## Review list and deck picker
 
 **Review list:** status per card (*new*, *changed*, *unchanged*, *deleted in Anki*, *renamed*), preview rendered with Obsidian's MathJax and the actual card design, selection, and raw-HTML editing. Edits apply to that export only; the note stays the source of truth.
-
+![[Review List]](Cardselection.png)
 **Deck picker** (built for large deck trees):
 
 - Search box with instant flat results (all words must match the full path, matches highlighted)
